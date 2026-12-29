@@ -1,0 +1,413 @@
+
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box
+}
+
+
+/* ========================================
+   FONTES
+======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ========================================
+   CONFIGURAÇÕES GERAIS
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --Obsidian-Black: #090909;
+    --Graphite: #171719;
+    --Blood-Red: #690D19;
+    --Crimson: #C1122F;
+    --Neon-Red: #FF263F;
+    --Cold-White: #E8E5E5;
+
+    --font-heading: 'Barlow Condensed', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--Obsidian-Black);
+    color: var(--Cold-White);
+    font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+}
+
+button {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: 0.3s ease;
+}
+
+/* ========================================
+   HOME / HERO
+======================================== */
+
+#home {
+    min-height: 100vh;
+    min-height: 100svh;
+    width: 100%;
+
+    padding: 0 7% 30px;
+
+    display: flex;
+    flex-direction: column;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(9, 9, 9, 0.96) 0%,
+            rgba(9, 9, 9, 0.80) 45%,
+            rgba(9, 9, 9, 0.35) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(9, 9, 9, 0.85),
+            transparent 55%
+        ),
+        url("imagens/home.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+header {
+    width: 100%;
+    min-height: 110px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+
+    border-bottom: 1px solid rgba(232, 229, 229, 0.18);
+}
+
+header .direita {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+header .logo {
+    display: block;
+    width: 180px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Navegação */
+
+header nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+header nav a {
+    position: relative;
+
+    color: var(--Cold-White);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: color 0.3s ease;
+}
+
+header nav a:hover {
+    color: var(--Neon-Red);
+}
+
+header nav a::after {
+    content: "";
+    position: absolute;
+
+    left: 0;
+    bottom: -8px;
+
+    width: 0;
+    height: 2px;
+
+    background-color: var(--Neon-Red);
+    transition: width 0.3s ease;
+}
+
+header nav a:hover::after {
+    width: 100%;
+}
+
+/* ========================================
+   BOTÕES
+======================================== */
+
+.botoes {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.experimental,
+.planos {
+    padding: 15px 24px;
+    font-size: 13px;
+}
+
+.experimental {
+    color: var(--Cold-White);
+    background-color: var(--Crimson);
+    border: 1px solid var(--Crimson);
+}
+
+.experimental:hover {
+    background-color: var(--Neon-Red);
+    border-color: var(--Neon-Red);
+    box-shadow: 0 0 20px rgba(255, 38, 63, 0.3);
+    transform: translateY(-2px);
+}
+
+.planos {
+    color: var(--Cold-White);
+    background-color: transparent;
+    border: 1px solid var(--Cold-White);
+}
+
+.planos:hover {
+    color: var(--Obsidian-Black);
+    background-color: var(--Cold-White);
+    transform: translateY(-2px);
+}
+
+/* ========================================
+   CONTEÚDO DO HERO
+======================================== */
+
+.hero-content {
+    width: 100%;
+    max-width: 850px;
+
+    margin-top: auto;
+    margin-bottom: auto;
+
+    padding: 70px 0;
+}
+
+/* Etiqueta superior */
+
+.hero-content .tag {
+    display: inline-block;
+    margin-bottom: 20px;
+
+    color: var(--Neon-Red);
+    font-family: var(--font-heading);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+}
+
+/* Título */
+
+.hero-content h1 {
+    max-width: 800px;
+
+    color: var(--Cold-White);
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+
+    margin-bottom: 25px;
+}
+
+/* Descrição */
+
+.hero-content p {
+    max-width: 530px;
+
+    color: rgba(232, 229, 229, 0.8);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.8;
+
+    margin-bottom: 30px;
+}
+
+/* ========================================
+   INFORMAÇÕES INFERIORES
+======================================== */
+
+#home hr {
+    width: 100%;
+    height: 1px;
+
+    border: none;
+    background-color: rgba(232, 229, 229, 0.2);
+}
+
+#home .info {
+    display: flex;
+    align-items: center;
+    gap: 45px;
+
+    padding-top: 22px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.info-item i {
+    color: var(--Neon-Red);
+    font-size: 17px;
+}
+
+.info-item p {
+    color: rgba(232, 229, 229, 0.8);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 1050px) {
+    #home {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    header {
+        gap: 18px;
+    }
+
+    header .logo {
+        width: 145px;
+    }
+
+    header nav {
+        gap: 18px;
+    }
+
+    header nav a {
+        font-size: 12px;
+    }
+
+    header .botoes .experimental {
+        padding: 13px 15px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 750px) {
+    #home {
+        padding: 0 6% 25px;
+        background-position: 60% center;
+    }
+
+    header {
+        min-height: auto;
+        padding: 15px 0 20px;
+
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    header .logo {
+        width: 150px;
+    }
+
+    header nav {
+        order: 3;
+        width: 100%;
+
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    header .botoes {
+        display: none;
+    }
+
+    .hero-content {
+        padding: 65px 0;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(3.2rem, 12vw, 5rem);
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+    #home .info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    header nav {
+        gap: 15px;
+    }
+
+    header nav a {
+        font-size: 11px;
+    }
+
+    .hero-content .tag {
+        font-size: 12px;
+    }
+
+    .hero-content h1 {
+        font-size: 3.3rem;
+    }
+
+    .hero-content .botoes {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-content .botoes button {
+        width: 100%;
+    }
+
+    .info-item p {
+        font-size: 11px;
+    }
+}
+
+.destaque {
+    color: var(--Neon-Red);
+}
